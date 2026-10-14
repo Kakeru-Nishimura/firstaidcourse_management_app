@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum User_role {
+  ORGANIZER
+  ATTENDEE
+}
+
+enum Course_status {
+  DRAFT
+  PUBLISHED
+}
+
+enum Registration_status {
+  CONFIRMED
+  CANCELLED
+}
+
+enum Attendance_status {
+  UNRECORDED
+  PRESENT
+  ABSENT
+}
+
+model User {
+  id            String    @id @default(uuid()) @db.Uuid
+  email         String    @unique
+  name          String    @db.VarChar(80)
+  password_hash String
+  role          User_role
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @default(now())
+
+  courses       Course[]
+  registrations Registration[]
+
+  @@map("users")
+}
+
+model Course {
+  id                   String        @id @default(uuid()) @db.Uuid
+  organizerId          String        @db.Uuid
+  title                String        @db.VarChar(100)
+  description          String        @db.VarChar(2000)
+  venue                String        @db.VarChar(100)
+  startsAt             DateTime      @map("starts_at")
+  endsAt               DateTime      @map("ends_at")
+  registrationDeadline DateTime      @map("registration_deadline")
+  capacity             Int
+  status               Course_status
+  publishedAt          DateTime      @map("published_at")
+  createdAt            DateTime      @default(now())
+  updatedAt            DateTime      @default(now())
+
+  registrations Registration[]
+
+  user User @relation(fields: [organizerId], references: [id])
+
+  @@index([id, status, startsAt, endsAt])
+  @@map("courses")
+}
+
+model Registration {
+  id               String              @id @default(uuid()) @db.Uuid
+  courseId         String              @map("course_id") @db.Uuid
+  userId           String              @map("user_id") @db.Uuid
+  status           Registration_status
+  attendanceStatus Attendance_status   @map("attendance_status")
+  confirmedAt      DateTime            @map("confirmed_at")
+  cancelledAt      DateTime?           @map("cancelled_at")
+  createdAt        DateTime            @map("created_at")
+  updatedAt        DateTime            @map("updated_at")
+
+  user   User   @relation(fields: [userId], references: [id])
+  course Course @relation(fields: [courseId], references: [id])
+
+  @@unique([courseId, userId])
+  @@index([id, userId, confirmedAt])
+  @@map("registrations")
+}
