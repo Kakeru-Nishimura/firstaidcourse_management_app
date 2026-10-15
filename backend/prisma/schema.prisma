@@ -62,6 +62,7 @@ model Course {
 
   user User @relation(fields: [organizerId], references: [id])
 
+  // 認証なしでも見れる講習一覧を取得するためのインデックス
   @@index([id, status, startsAt, endsAt])
   @@map("courses")
 }
@@ -80,7 +81,9 @@ model Registration {
   user   User   @relation(fields: [userId], references: [id])
   course Course @relation(fields: [courseId], references: [id])
 
+  // １つの講習に同じ人が存在しないための制約
   @@unique([courseId, userId])
+  // 申込者自身が自分で申し込んだ講習の一覧を取得するためのインデックス
   @@index([id, userId, confirmedAt])
   @@map("registrations")
 }
