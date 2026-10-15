@@ -238,7 +238,7 @@ export type CourseGroupByOutputType = {
   registrationDeadline: Date
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date
+  publishedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: CourseCountAggregateOutputType | null
@@ -277,7 +277,7 @@ export type CourseWhereInput = {
   registrationDeadline?: Prisma.DateTimeFilter<"Course"> | Date | string
   capacity?: Prisma.IntFilter<"Course"> | number
   status?: Prisma.EnumCourse_statusFilter<"Course"> | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
+  publishedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   registrations?: Prisma.RegistrationListRelationFilter
@@ -295,7 +295,7 @@ export type CourseOrderByWithRelationInput = {
   registrationDeadline?: Prisma.SortOrder
   capacity?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   registrations?: Prisma.RegistrationOrderByRelationAggregateInput
@@ -316,7 +316,7 @@ export type CourseWhereUniqueInput = Prisma.AtLeast<{
   registrationDeadline?: Prisma.DateTimeFilter<"Course"> | Date | string
   capacity?: Prisma.IntFilter<"Course"> | number
   status?: Prisma.EnumCourse_statusFilter<"Course"> | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
+  publishedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   registrations?: Prisma.RegistrationListRelationFilter
@@ -334,7 +334,7 @@ export type CourseOrderByWithAggregationInput = {
   registrationDeadline?: Prisma.SortOrder
   capacity?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  publishedAt?: Prisma.SortOrder
+  publishedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.CourseCountOrderByAggregateInput
@@ -358,7 +358,7 @@ export type CourseScalarWhereWithAggregatesInput = {
   registrationDeadline?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string
   capacity?: Prisma.IntWithAggregatesFilter<"Course"> | number
   status?: Prisma.EnumCourse_statusWithAggregatesFilter<"Course"> | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string
+  publishedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Course"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Course"> | Date | string
 }
@@ -373,7 +373,7 @@ export type CourseCreateInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.RegistrationCreateNestedManyWithoutCourseInput
@@ -391,7 +391,7 @@ export type CourseUncheckedCreateInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCourseInput
@@ -407,7 +407,7 @@ export type CourseUpdateInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.RegistrationUpdateManyWithoutCourseNestedInput
@@ -425,7 +425,7 @@ export type CourseUncheckedUpdateInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutCourseNestedInput
@@ -442,7 +442,7 @@ export type CourseCreateManyInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -457,7 +457,7 @@ export type CourseUpdateManyMutationInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -473,7 +473,7 @@ export type CourseUncheckedUpdateManyInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -603,6 +603,10 @@ export type EnumCourse_statusFieldUpdateOperationsInput = {
   set?: $Enums.Course_status
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type CourseCreateNestedOneWithoutRegistrationsInput = {
   create?: Prisma.XOR<Prisma.CourseCreateWithoutRegistrationsInput, Prisma.CourseUncheckedCreateWithoutRegistrationsInput>
   connectOrCreate?: Prisma.CourseCreateOrConnectWithoutRegistrationsInput
@@ -627,7 +631,7 @@ export type CourseCreateWithoutUserInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.RegistrationCreateNestedManyWithoutCourseInput
@@ -643,7 +647,7 @@ export type CourseUncheckedCreateWithoutUserInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   registrations?: Prisma.RegistrationUncheckedCreateNestedManyWithoutCourseInput
@@ -689,7 +693,7 @@ export type CourseScalarWhereInput = {
   registrationDeadline?: Prisma.DateTimeFilter<"Course"> | Date | string
   capacity?: Prisma.IntFilter<"Course"> | number
   status?: Prisma.EnumCourse_statusFilter<"Course"> | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
+  publishedAt?: Prisma.DateTimeNullableFilter<"Course"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Course"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Course"> | Date | string
 }
@@ -704,7 +708,7 @@ export type CourseCreateWithoutRegistrationsInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutCoursesInput
@@ -721,7 +725,7 @@ export type CourseUncheckedCreateWithoutRegistrationsInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -752,7 +756,7 @@ export type CourseUpdateWithoutRegistrationsInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutCoursesNestedInput
@@ -769,7 +773,7 @@ export type CourseUncheckedUpdateWithoutRegistrationsInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -784,7 +788,7 @@ export type CourseCreateManyUserInput = {
   registrationDeadline: Date | string
   capacity: number
   status: $Enums.Course_status
-  publishedAt: Date | string
+  publishedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -799,7 +803,7 @@ export type CourseUpdateWithoutUserInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.RegistrationUpdateManyWithoutCourseNestedInput
@@ -815,7 +819,7 @@ export type CourseUncheckedUpdateWithoutUserInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   registrations?: Prisma.RegistrationUncheckedUpdateManyWithoutCourseNestedInput
@@ -831,7 +835,7 @@ export type CourseUncheckedUpdateManyWithoutUserInput = {
   registrationDeadline?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   capacity?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumCourse_statusFieldUpdateOperationsInput | $Enums.Course_status
-  publishedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  publishedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -966,7 +970,7 @@ export type $CoursePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     registrationDeadline: Date
     capacity: number
     status: $Enums.Course_status
-    publishedAt: Date
+    publishedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["course"]>

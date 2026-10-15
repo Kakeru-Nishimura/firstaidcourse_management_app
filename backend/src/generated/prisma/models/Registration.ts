@@ -286,8 +286,8 @@ export type RegistrationCreateInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRegistrationsInput
   course: Prisma.CourseCreateNestedOneWithoutRegistrationsInput
 }
@@ -300,8 +300,8 @@ export type RegistrationUncheckedCreateInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RegistrationUpdateInput = {
@@ -336,8 +336,8 @@ export type RegistrationCreateManyInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RegistrationUpdateManyMutationInput = {
@@ -505,18 +505,14 @@ export type EnumAttendance_statusFieldUpdateOperationsInput = {
   set?: $Enums.Attendance_status
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type RegistrationCreateWithoutUserInput = {
   id?: string
   status: $Enums.Registration_status
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   course: Prisma.CourseCreateNestedOneWithoutRegistrationsInput
 }
 
@@ -527,8 +523,8 @@ export type RegistrationUncheckedCreateWithoutUserInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RegistrationCreateOrConnectWithoutUserInput = {
@@ -578,8 +574,8 @@ export type RegistrationCreateWithoutCourseInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutRegistrationsInput
 }
 
@@ -590,8 +586,8 @@ export type RegistrationUncheckedCreateWithoutCourseInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RegistrationCreateOrConnectWithoutCourseInput = {
@@ -627,8 +623,8 @@ export type RegistrationCreateManyUserInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RegistrationUpdateWithoutUserInput = {
@@ -671,8 +667,8 @@ export type RegistrationCreateManyCourseInput = {
   attendanceStatus: $Enums.Attendance_status
   confirmedAt: Date | string
   cancelledAt?: Date | string | null
-  createdAt: Date | string
-  updatedAt: Date | string
+  createdAt?: Date | string
+  updatedAt?: Date | string
 }
 
 export type RegistrationUpdateWithoutCourseInput = {
