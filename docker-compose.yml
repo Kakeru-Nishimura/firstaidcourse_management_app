@@ -1,19 +1,22 @@
 services:
   api:
     build: ./backend
-    env_file:
-      - ./.env
     ports:
       - "3001:3000"
     volumes:
       - ./backend:/app
       - /app/node_modules
+
+    #接続に必要な環境変数全て書き込む。コンテナから.env読み込むように書いたがうまくいかなかった
     environment:
       DB_HOST: db
       DB_PORT: 5432
       DB_USER: ${POSTGRES_USER}
       DB_NAME: fac_db
       DB_PASSWORD: ${POSTGRES_PASSWORD}
+      SESSION_SECRET: ${SESSION_SECRET}
+      DATABASE_URL: ${DATABASE_URL}
+      TEST_DATABASE_URL: ${TEST_DATABASE_URL}
     depends_on:
       - db
 
