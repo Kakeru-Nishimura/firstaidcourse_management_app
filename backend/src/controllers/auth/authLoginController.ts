@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { loginUser } from "../services/authLoginService";
+import { loginUser } from "../../services/auth/authLoginService";
 import { z } from 'zod';
 
 export const loginUserController = async (
