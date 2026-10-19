@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import app from "../src/app";
 import { randomUUID } from "node:crypto";
 import { prisma } from "../src/lib/prisma";
@@ -46,7 +46,7 @@ describe("GET /api/courses", () => {
     });
   });
 
-  it("公開中の講習取得", async () => {
+  test("公開中の講習取得", async () => {
     const response = await request(app)
         .get("/api/courses");
 
