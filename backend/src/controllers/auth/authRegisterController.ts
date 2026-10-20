@@ -7,6 +7,7 @@ export const registerController = async (
     req: Request, 
     res: Response
 ) => {
+  //　zod型定義ファイル作成
   const result = registerSchema.safeParse(req.body);
 
   if (!result.success) {
@@ -25,7 +26,9 @@ export const registerController = async (
     });
   } catch (error) {
     if(
+        //　catch(error)のerrorがprismaの中のエラーに該当するかをまず確定させる。 左のエラーは 右のエラーの中の一部に該当するか？みたいな
         error instanceof Prisma.PrismaClientKnownRequestError &&
+        //　prismaの中のエラーコード(P2002 = unique制約エラー) に今回のエラーコードが一致するか
         error.code === 'P2002'
     ) {
         return res.status(409).json({

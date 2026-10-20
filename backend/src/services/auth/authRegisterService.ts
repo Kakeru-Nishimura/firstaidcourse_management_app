@@ -6,6 +6,7 @@ export const registerUser = async (
     name: string,
     email: string,
     password: string,
+    // db設計の時作ったenumをgenerateしたファイルから呼ぶ
     role: User_role,
 ) => {
     const passwordHash = await bcrypt.hash(password, 10);
