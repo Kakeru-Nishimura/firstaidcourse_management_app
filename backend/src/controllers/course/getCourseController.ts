@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { getCourseService } from "../services/getCourseService";
+import { getCourseService } from "../../services/course/getCourseService";
 
 export const getCourseController = async (
     req: Request,

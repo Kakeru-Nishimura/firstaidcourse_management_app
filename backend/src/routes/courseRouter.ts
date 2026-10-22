@@ -1,8 +1,8 @@
 import { Router } from 'express';
-import { getCourseController } from '../controllers/getCourseController';
+import { getCourseController } from '../controllers/course/getCourseController';
 
 const router = Router();
 
-router.get('/courses', getCourseController);
+router.get('/', getCourseController);
 
 export default router;

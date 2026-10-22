@@ -38,7 +38,7 @@ app.use(
 
 app.use(express.json());
 
-app.use('/api', courseRouter);
+app.use('/api/courses', courseRouter);
 app.use('/api/auth', authRouter); 
 
 export default app;

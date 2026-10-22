@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import bcrypt from "bcrypt";
-import { prisma } from "../src/lib/prisma";
+import { prisma } from "../../src/lib/prisma";
 import request from "supertest";
-import app from "../src/app";
+import app from "../../src/app";
 
 describe("POST /auth/register", () => {
   const userId = randomUUID();

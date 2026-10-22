@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import request from "supertest";
 import { randomUUID } from "node:crypto";
-import { prisma } from "../src/lib/prisma";
-import app from "../src/app";
+import { prisma } from "../../src/lib/prisma";
+import app from "../../src/app";
 import bcrypt from 'bcrypt';
 
 describe("POST /login", async () => {
