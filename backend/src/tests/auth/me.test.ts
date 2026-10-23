@@ -1,9 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import { prisma } from "../../src/lib/prisma";
+import { prisma } from "../../lib/prisma";
 import { randomUUID } from "node:crypto";
 import bcrypt from "bcrypt";
 import request from "supertest";
-import app from "../../src/app";
+import app from "../../app";
 
 describe("GET /me", () => {
   const userId = randomUUID();

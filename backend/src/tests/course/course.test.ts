@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
-import app from "../../src/app";
+import app from "../../app";
 import { randomUUID } from "node:crypto";
-import { prisma } from "../../src/lib/prisma";
+import { prisma } from "../../lib/prisma";
 import request from 'supertest';
 
 describe("GET /api/courses", () => {
