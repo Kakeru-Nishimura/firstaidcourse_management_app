@@ -6,6 +6,7 @@ export const getCourseByIdController = async (
     req: Request,
     res: Response,
 ) => {
+    // APIのURLに入るidをzodでUUIDの形式か検証。
     const result = z.uuid().safeParse(req.params.id);
 
     if(!result.success) {
