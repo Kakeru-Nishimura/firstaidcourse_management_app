@@ -1,6 +1,7 @@
 import express from 'express';
 import courseRouter from './routes/courseRouter';
 import authRouter from './routes/authRouter';
+import organizerRouter from './routes/organizerRouter';
 import { Pool } from 'pg';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
@@ -40,5 +41,6 @@ app.use(express.json());
 
 app.use('/api/courses', courseRouter);
 app.use('/api/auth', authRouter); 
+app.use('/api/organizers', organizerRouter);
 
 export default app;
