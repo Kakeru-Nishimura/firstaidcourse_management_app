@@ -7,7 +7,7 @@ import bcrypt from 'bcrypt';
 
 describe("POST /login", async () => {
   const userId = randomUUID();
-  const email = "test@example.com";
+  const email = `test${userId}@example.com`;
   const password = "12345678";
   const passwordHash = await bcrypt.hash(password, 10); 
 
@@ -34,7 +34,7 @@ describe("POST /login", async () => {
   test("ログイン成功", async () => {
     const response = await request(app).post("/api/auth/login").send({
       email,
-      password: "12345678",
+      password,
     });
 
     expect(response.status).toBe(200);
@@ -64,7 +64,7 @@ describe("POST /login", async () => {
   test("email間違い、401返す", async () => {
     const response = await request(app).post("/api/auth/login").send({
       email: "test123@example.com",
-      password: "12345678",
+      password,
     });
 
     expect(response.status).toBe(401);
@@ -76,7 +76,7 @@ describe("POST /login", async () => {
 
   test("入力値が不正、400を返す", async () => {
       const response = await request(app).post("/api/auth/login").send({
-      password: "12345678",
+      password,
     });
 
     expect(response.status).toBe(400);
