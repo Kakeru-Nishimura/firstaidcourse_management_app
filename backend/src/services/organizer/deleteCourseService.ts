@@ -8,6 +8,9 @@ export const deleteCourseService = async (
         where: {
             id: courseId,
             organizerId,
+            // 条件に一致する値が１件もないをフィルターしてる
+            // SQLでは NOT EXISTS
+            // 今回で言うと、courseId,organizerIdに紐づくregistrationsの値がないっていう意味
             registrations: {
                 none: {},
             },
