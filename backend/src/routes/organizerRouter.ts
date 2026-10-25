@@ -4,6 +4,7 @@ import { requireAuth } from '../middleware/requireAuth';
 import { requireOrganizer } from '../middleware/requireOrganizer';
 import { getCourseByOrganizerAndCourseController } from '../controllers/organizer/getCourseByOrganizerAndCourseController';
 import { createCourseController } from '../controllers/organizer/createCourseController';
+import { editCourseStatusController } from '../controllers/organizer/editCourseStatusController';
 
 const router = Router();
 
@@ -11,5 +12,6 @@ const router = Router();
 router.get('/courses', requireAuth, requireOrganizer, getCourseByOrganizerIdController);
 router.get('/courses/:id', requireAuth, requireOrganizer, getCourseByOrganizerAndCourseController);
 router.post('/courses', requireAuth, requireOrganizer, createCourseController);
+router.post('/courses/:id/publish', requireAuth, requireOrganizer, editCourseStatusController);
 
 export default router;
