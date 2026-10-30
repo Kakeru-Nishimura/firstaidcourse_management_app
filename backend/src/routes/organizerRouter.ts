@@ -6,6 +6,7 @@ import { getCourseByOrganizerAndCourseController } from '../controllers/organize
 import { createCourseController } from '../controllers/organizer/createCourseController';
 import { editCourseStatusController } from '../controllers/organizer/editCourseStatusController';
 import { deleteCourseController } from '../controllers/organizer/deleteCourseController';
+import { editRegistrationController } from '../controllers/organizer/editRegistrationAttendanceStatusController';
 
 const router = Router();
 
@@ -15,5 +16,6 @@ router.get('/courses/:id', requireAuth, requireOrganizer, getCourseByOrganizerAn
 router.post('/courses', requireAuth, requireOrganizer, createCourseController);
 router.post('/courses/:id/publish', requireAuth, requireOrganizer, editCourseStatusController);
 router.delete('/courses/:id', requireAuth, requireOrganizer, deleteCourseController);
+router.patch('/courses/:courseId/registrations/:registrationId/attendanceStatus', requireAuth, requireOrganizer, editRegistrationController);
 
 export default router;
