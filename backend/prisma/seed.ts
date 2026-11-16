@@ -1,11 +1,12 @@
+import { randomUUID } from 'node:crypto';
 import { prisma } from '../src/lib/prisma';
 import bcrypt from 'bcrypt';
 
 const password = "12345678" ;
-const organizerId = "11111111-1111-1111-1111-111111111111";
-const courseId = "22222222-2222-2222-2222-222222222222";
-const registrationId = "33333333-3333-3333-3333-333333333333";
-const userId = "44444444-4444-4444-4444-444444444444";
+const organizerId = randomUUID();
+const courseId = randomUUID();
+const registrationId = randomUUID();
+const userId = randomUUID();
 
 const seed = async () => {
     const passwordHash = await bcrypt.hash(password, 10);
@@ -37,12 +38,12 @@ const seed = async () => {
             title: "普通救命講習",
             description: "test",
             venue: "消防署",
-            startsAt: new Date("2026-11-01T09:00:00+09:00"),
-            endsAt: new Date("2026-11-01T09:30:00+09:00"),
-            registrationDeadline: new Date("2026-11-01T08:00:00+09:00"),
+            startsAt: new Date("2030-11-01T09:00:00+09:00"),
+            endsAt: new Date("2030-11-01T09:30:00+09:00"),
+            registrationDeadline: new Date("2030-11-01T08:00:00+09:00"),
             capacity: 20,
             status: "PUBLISHED",
-            publishedAt: new Date("2026-11-01T07:00:00+09:00"),
+            publishedAt: new Date("2030-11-01T07:00:00+09:00"),
         },
     });
 
@@ -53,7 +54,7 @@ const seed = async () => {
             userId,
             status: "CONFIRMED",
             attendanceStatus: "ABSENT",
-            confirmedAt: new Date("2026-10-30T06:00:00+09:00"),
+            confirmedAt: new Date("2030-10-30T06:00:00+09:00"),
         },
     });
 };
