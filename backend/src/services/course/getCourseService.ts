@@ -3,6 +3,9 @@ import { prisma } from '../../lib/prisma';
 export const getCourseService = async () => {
     const getCourses = await prisma.course.findMany({
         where: {
+            startsAt: {
+                gt: new Date(),
+            },
             status: "PUBLISHED",
         },
         select: {
