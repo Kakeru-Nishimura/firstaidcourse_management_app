@@ -1,8 +1,13 @@
+import { BrowserRouter, Route, Routes } from "react-router";
 import CoursePage from "./pages/CoursePage";
 
 function App() {
   return (
-    <CoursePage />
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<CoursePage />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
 

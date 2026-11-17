@@ -1,11 +1,14 @@
 import { useEffect, useState } from "react";
-import { getCourses } from "../api/course";
-import { Link, useNavigate } from "react-router";
+import { createRegistrations, getCourses } from "../api/course";
+import { useNavigate } from "react-router";
 
 export default function CoursePage() {
   const [courses, setCourses] = useState([]);
-  //const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const navigate = useNavigate();
 
+  // 初期画面表示
   useEffect(() => {
     const getResult = async () => {
       try {
@@ -19,6 +22,24 @@ export default function CoursePage() {
     getResult();
   }, []);
 
+  // 申し込みボタンでAPI呼ぶのと画面推移。setLoadingとdisabledで二重で押すの防止
+  const clickHandler = async (courseId: string) => {
+    setLoading(true);
+    setError("");
+
+    try {
+      await createRegistrations(courseId);
+      console.log("成功");
+
+      navigate("/");
+    } catch (error) {
+      console.error(error);
+      setError("申し込み失敗");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <div>
       <div>
@@ -31,9 +52,13 @@ export default function CoursePage() {
             <p>{course.startsAt}</p>
             <p>{course.endsAt}</p>
             <p>{course.registrationDeadline}</p>
+            <button onClick={() => clickHandler(course.id)} disabled={loading}>
+              {loading ? "申し込み中・・・" : "申し込む"}
+            </button>
           </div>
         ))}
       </div>
+      <div>{error && <p>{error}</p>}</div>
     </div>
   );
 }
