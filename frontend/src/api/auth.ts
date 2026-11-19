@@ -16,3 +16,16 @@ export const registerApi = async (
         }),
     });
 };
+
+export const loginApi = async (
+    email: string,
+    password: string,
+) => {
+    return await apiRequest('/auth/login', {
+        method: "POST",
+        body: JSON.stringify({
+            email,
+            password,
+        }),
+    });
+};
