@@ -29,3 +29,7 @@ export const loginApi = async (
         }),
     });
 };
+
+export const meApi = async () => {
+    return await apiRequest('/auth/me');
+};
