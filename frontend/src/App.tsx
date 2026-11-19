@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router";
-import CoursePage from "./pages/CoursePage";
+import CoursePage from "./pages/CoursesPage";
 
 function App() {
   return (
