@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { createRegistrations, getCourses } from "../api/course";
 import { useNavigate } from "react-router";
 
-export default function CoursePage() {
+export default function CoursesPage() {
   const [courses, setCourses] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
