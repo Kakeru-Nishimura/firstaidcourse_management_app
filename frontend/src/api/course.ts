@@ -11,3 +11,9 @@ export const createRegistrations = async (
         method: "POST",
     });
 };
+
+export const getCourseById = async (
+    courseId: string,
+) => {
+    return await apiRequest(`/courses/${courseId}`);
+};
