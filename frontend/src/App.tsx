@@ -1,9 +1,10 @@
 import { Route, Routes, useLocation, useNavigate } from "react-router";
 import CoursesPage from "./pages/CoursesPage";
-import CoursePage from "./pages/coursePage";
+import CoursePage from "./pages/CoursePage";
 import AuthPage from "./pages/AuthPage";
 import { useEffect, useState } from "react";
 import { logoutApi, meApi } from "./api/auth";
+import MyPage from "./pages/MyPage";
 
 type User = {
   id: string;
@@ -42,15 +43,21 @@ function App() {
     navigate('/auth');
   };
 
+  const coursesHandler = async () => {
+    navigate('/');
+  };
+
   return (
     <>
       <p>{user ? `ログイン中：${user.name}` : "未ログイン"}</p>
+      <button onClick={coursesHandler}>講習一覧</button>
       <button onClick={authHandler}>新規登録・ログインへ</button>
       <button onClick={logoutHandler}>ログアウト</button>
       <Routes>
         <Route path="/" element={<CoursesPage />} />
-        <Route path="/course/:id" element={<CoursePage />} />
+        <Route path="/course/:courseId" element={<CoursePage />} />
         <Route path="/auth" element={<AuthPage />} />
+        <Route path="/home" element={<MyPage />} />
       </Routes>
     </>
   );

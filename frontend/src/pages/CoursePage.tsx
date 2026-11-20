@@ -23,7 +23,7 @@ export default function CoursePage() {
     const getResult = async () => {
       try {
         const result = await getCourseById(courseId);
-        console.log(result);
+        console.log("API取得", result);
         setCourse(result.data);
       } catch (error) {
         console.error(error);
@@ -33,7 +33,7 @@ export default function CoursePage() {
   }, [courseId]);
 
   const userReturnHandler = async () => {
-    navigate("/");
+    navigate("/home");
   };
 
   const courseReturnHandler = async () => {
