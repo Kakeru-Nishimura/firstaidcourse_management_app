@@ -5,6 +5,7 @@ import AuthPage from "./pages/AuthPage";
 import { useEffect, useState } from "react";
 import { logoutApi, meApi } from "./api/auth";
 import MyPage from "./pages/MyPage";
+import OrganizerPage from "./pages/OrganizerPage";
 
 type User = {
   id: string;
@@ -58,6 +59,7 @@ function App() {
         <Route path="/course/:courseId" element={<CoursePage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/home" element={<MyPage />} />
+        <Route path="/organizer" element={<OrganizerPage />} />
       </Routes>
     </>
   );
