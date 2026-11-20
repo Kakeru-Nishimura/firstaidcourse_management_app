@@ -3,25 +3,25 @@ import { editRegistrationStatus, getMe } from "../api/me";
 import { useNavigate } from "react-router";
 
 type Registration = {
-  id: true;
-  userId: true;
-  courseId: true;
-  status: true;
-  attendanceStatus: true;
-  confirmedAt: true;
+  id: string;
+  userId: string;
+  courseId: string;
+  status: string;
+  attendanceStatus: string;
+  confirmedAt: string;
   user: {
-    name: true;
-    email: true;
+    name: string;
+    email: string;
   };
   course: {
-    title: true;
-    description: true;
-    venue: true;
-    startsAt: true;
-    endsAt: true;
-    registrationDeadline: true;
-    capacity: true;
-    status: true;
+    title: string;
+    description: string;
+    venue: string;
+    startsAt: string;
+    endsAt: string;
+    registrationDeadline: string;
+    capacity: string;
+    status: string;
   };
 };
 
