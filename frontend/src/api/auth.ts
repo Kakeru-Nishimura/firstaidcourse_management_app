@@ -33,3 +33,9 @@ export const loginApi = async (
 export const meApi = async () => {
     return await apiRequest('/auth/me');
 };
+
+export const logoutApi = async () => {
+    return await apiRequest('/auth/logout', {
+        method: "POST",
+    });
+};
