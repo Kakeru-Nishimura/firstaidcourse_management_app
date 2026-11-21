@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { editCourseStatus, getOrganizerCourses } from "../api/organizer";
+import { deleteCourse, editCourseStatus, getOrganizerCourses } from "../api/organizer";
 import { useNavigate } from "react-router";
 
 type Courses = {
@@ -19,6 +19,7 @@ type Courses = {
 export default function OrganizerPage() {
   const [courses, setCourses] = useState<Courses[]>([]);
   const [loading, setLoading] = useState(false);
+  const [deleteLoading, setDeleteLoading] = useState(false);
   const [error, setError] = useState("");
 
   const navigate = useNavigate();
@@ -41,6 +42,7 @@ export default function OrganizerPage() {
 
     try {
         await editCourseStatus(id, "PUBLISHED");
+        console.log("公開成功");
 
         const result = await getOrganizerCourses();
         console.log(result.data);
@@ -55,6 +57,27 @@ export default function OrganizerPage() {
 
   const newCourseHandler = async () => {
     navigate('/organizer/new');
+  };
+
+  const deleteCourseHandler = async (
+    id: string,
+  ) => {
+    setDeleteLoading(true);
+    setError("");
+
+    try {
+        await deleteCourse(id);
+        console.log("削除成功");
+
+        const result = await getOrganizerCourses();
+        console.log(result.data);
+        setCourses(result.data);
+    }catch(error) {
+        console.error(error);
+        setError("講習削除に失敗しました");
+    }finally {
+        setDeleteLoading(false);
+    }
   };
 
   return (
@@ -76,6 +99,9 @@ export default function OrganizerPage() {
                 <p>{course.registrationDeadline}</p>
                 <button onClick={() => publishedHandler(course.id)}>
                     {loading ? "公開中・・・" : "公開"}
+                </button>
+                <button onClick={() => deleteCourseHandler(course.id)}>
+                    {deleteLoading ? "削除中・・・" : "削除"}
                 </button>
             </div>
           ))}

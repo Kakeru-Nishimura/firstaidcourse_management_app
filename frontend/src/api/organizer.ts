@@ -38,3 +38,11 @@ export const createCourse = async (
         }),
     });
 };
+
+export const deleteCourse = async (
+    id: string,
+) => {
+    return await apiRequest(`/organizers/courses/${id}`, {
+        method: "DELETE",
+    })
+};
