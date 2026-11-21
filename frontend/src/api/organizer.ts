@@ -46,3 +46,9 @@ export const deleteCourse = async (
         method: "DELETE",
     })
 };
+
+export const getRegistrations = async (
+    courseId: string,
+) => {
+    return await apiRequest(`/organizers/courses/${courseId}/registrations`);
+};

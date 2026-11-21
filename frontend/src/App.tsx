@@ -7,6 +7,7 @@ import { logoutApi, meApi } from "./api/auth";
 import MyPage from "./pages/MyPage";
 import OrganizerPage from "./pages/OrganizerPage";
 import NewCoursePage from "./pages/NewCoursePage";
+import RegistrationsPage from "./pages/RegistrationsPage";
 
 type User = {
   id: string;
@@ -62,6 +63,7 @@ function App() {
         <Route path="/home" element={<MyPage />} />
         <Route path="/organizer" element={<OrganizerPage />} />
         <Route path="/organizer/new" element={<NewCoursePage />} />
+        <Route path="/course/:courseId/registrations" element={<RegistrationsPage />} />
       </Routes>
     </>
   );
