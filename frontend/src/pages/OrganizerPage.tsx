@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getOrganizerCourses } from "../api/organizer";
+import { editCourseStatus, getOrganizerCourses } from "../api/organizer";
 
 type Courses = {
   id: string;
@@ -17,6 +17,8 @@ type Courses = {
 
 export default function OrganizerPage() {
   const [courses, setCourses] = useState<Courses[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     const getCourses = async () => {
@@ -27,6 +29,26 @@ export default function OrganizerPage() {
 
     getCourses();
   }, []);
+
+  const publishedHandler = async (
+    id: string,
+  ) => {
+    setLoading(true);
+    setError("");
+
+    try {
+        await editCourseStatus(id, "PUBLISHED");
+
+        const result = await getOrganizerCourses();
+        console.log(result.data);
+        setCourses(result.data);
+    }catch(error) {
+        console.error(error);
+        setError("公開に失敗しました");
+    }finally {
+        setLoading(false);
+    }
+  };
 
   return (
     <>
@@ -44,9 +66,13 @@ export default function OrganizerPage() {
                 <p>{course.startsAt}</p>
                 <p>{course.endsAt}</p>
                 <p>{course.registrationDeadline}</p>
+                <button onClick={() => publishedHandler(course.id)}>
+                    {loading ? "公開中・・・" : "公開"}
+                </button>
             </div>
           ))}
         </div>
+        <div>{error && <p>{error}</p>}</div>
       </div>
     </>
   );
