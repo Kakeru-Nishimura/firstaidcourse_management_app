@@ -80,6 +80,12 @@ export default function OrganizerPage() {
     }
   };
 
+  const registrationsHandler = async (
+    id: string,
+  ) => {
+    navigate(`/course/${id}/registrations`);
+  };
+
   return (
     <>
       <div>
@@ -99,6 +105,9 @@ export default function OrganizerPage() {
                 <p>{course.registrationDeadline}</p>
                 <button onClick={() => publishedHandler(course.id)}>
                     {loading ? "公開中・・・" : "公開"}
+                </button>
+                <button onClick={() => registrationsHandler(course.id)}>
+                    申し込み一覧
                 </button>
                 <button onClick={() => deleteCourseHandler(course.id)}>
                     {deleteLoading ? "削除中・・・" : "削除"}
