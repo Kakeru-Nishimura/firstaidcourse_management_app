@@ -12,6 +12,7 @@ type Course = {
 };
 
 export default function CoursePage() {
+  // 1件データを取得して、状態管理する時、Courseまたはnull
   const [course, setCourse] = useState<Course | null>(null);
   const navigate = useNavigate();
   const { courseId } = useParams();
