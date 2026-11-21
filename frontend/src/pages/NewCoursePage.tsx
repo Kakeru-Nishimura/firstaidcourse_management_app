@@ -43,10 +43,15 @@ export default function NewCoursePage () {
         }
     };
 
+    const clickHandler = async () => {
+        navigate('/organizer');
+    };
+
     return (
         <>
             <div>
                 <h1>新規講習作成ページ</h1>
+                <button onClick={clickHandler}>キャンセル</button>
                 <div>
                     <form onSubmit={submitHandler} method="POST">
                         <div>

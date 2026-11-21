@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { editCourseStatus, getOrganizerCourses } from "../api/organizer";
+import { useNavigate } from "react-router";
 
 type Courses = {
   id: string;
@@ -19,6 +20,8 @@ export default function OrganizerPage() {
   const [courses, setCourses] = useState<Courses[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     const getCourses = async () => {
@@ -50,10 +53,15 @@ export default function OrganizerPage() {
     }
   };
 
+  const newCourseHandler = async () => {
+    navigate('/organizer/new');
+  };
+
   return (
     <>
       <div>
         <h1>主催者講習一覧ページ</h1>
+        <button onClick={newCourseHandler}>新規講習作成</button>
         <div>
           {courses.map((course: any) => (
             <div>
