@@ -1,4 +1,4 @@
-import { Route, Routes, useLocation, useNavigate } from "react-router";
+import { Route, Routes, useLocation, useNavigate} from "react-router";
 import CoursesPage from "./pages/CoursesPage";
 import CoursePage from "./pages/CoursePage";
 import AuthPage from "./pages/AuthPage";
@@ -8,6 +8,7 @@ import MyPage from "./pages/MyPage";
 import OrganizerPage from "./pages/OrganizerPage";
 import NewCoursePage from "./pages/NewCoursePage";
 import RegistrationsPage from "./pages/RegistrationsPage";
+import Header from "./component/Header";
 
 type User = {
   id: string;
@@ -16,11 +17,10 @@ type User = {
 };
 
 function App() {
-  const [user, setUser] = useState<User | null>(null);
-  // 画面を推移させる
-  const navigate = useNavigate();
+  const [user, setUser] = useState<User | null>(null)
   // 現在のURLに関する情報を取得する。useEffectと組み合わせるとURLに変更があるたびにuseEffectが走るようにできる。location.pathname
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -37,25 +37,12 @@ function App() {
 
     await logoutApi();
     setUser(null);
-    navigate('/auth');
-  };
-
-  const authHandler = async () => {
-    if(user) return;
-
-    navigate('/auth');
-  };
-
-  const coursesHandler = async () => {
-    navigate('/');
+    navigate("/auth");
   };
 
   return (
     <>
-      <p>{user ? `ログイン中：${user.name}` : "未ログイン"}</p>
-      <button onClick={coursesHandler}>講習一覧</button>
-      <button onClick={authHandler}>新規登録・ログインへ</button>
-      <button onClick={logoutHandler}>ログアウト</button>
+      <Header user={user} onLogout={logoutHandler}/>
       <Routes>
         <Route path="/" element={<CoursesPage />} />
         <Route path="/course/:courseId" element={<CoursePage />} />
