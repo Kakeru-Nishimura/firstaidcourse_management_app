@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { editRegistrationStatus, getMe } from "../api/me";
-import { useNavigate } from "react-router";
 
 type Registration = {
   id: string;
@@ -30,8 +29,6 @@ export default function MyPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const navigate = useNavigate();
-
   useEffect(() => {
     const getUser = async () => {
       try {
@@ -45,10 +42,6 @@ export default function MyPage() {
 
     getUser();
   }, []);
-
-  const coursesHandler = async (courseId: string) => {
-    navigate(`/course/${courseId}`);
-  };
 
   const cancelHandler = async (id: string) => {
     setLoading(true);
@@ -85,15 +78,11 @@ export default function MyPage() {
               <p>{registrations.course.venue}</p>
               <p>{registrations.course.capacity}</p>
               <p>{registrations.status}</p>
-              <p>{registrations.attendanceStatus}</p>
               <p>{registrations.course.startsAt}</p>
               <p>{registrations.course.endsAt}</p>
               <p>{registrations.course.registrationDeadline}</p>
               <button onClick={() => cancelHandler(registrations.id)}>
                 {loading ? "キャンセル中" : "キャンセル"}
-              </button>
-              <button onClick={() => coursesHandler(registrations.courseId)}>
-                詳細
               </button>
             </div>
           </div>
