@@ -1,6 +1,5 @@
-import { Route, Routes, useLocation, useNavigate} from "react-router";
+import { Navigate, Route, Routes, useLocation, useNavigate} from "react-router";
 import CoursesPage from "./pages/CoursesPage";
-import CoursePage from "./pages/CoursePage";
 import AuthPage from "./pages/AuthPage";
 import { useEffect, useState } from "react";
 import { logoutApi, meApi } from "./api/auth";
@@ -18,15 +17,24 @@ type User = {
 
 function App() {
   const [user, setUser] = useState<User | null>(null)
+  const [authLoading, setAuthLoading] = useState(false);
   // 現在のURLに関する情報を取得する。useEffectと組み合わせるとURLに変更があるたびにuseEffectが走るようにできる。location.pathname
   const location = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
     const checkAuth = async () => {
-      const result = await meApi();
+    setAuthLoading(true);
 
-      setUser(result.data);
+    try {
+        const result = await meApi();
+
+        setUser(result.data);
+      }catch(error) {
+        setUser(null);
+      }finally {
+        setAuthLoading(false);
+      }
     };
 
     checkAuth();
@@ -45,12 +53,11 @@ function App() {
       <Header user={user} onLogout={logoutHandler}/>
       <Routes>
         <Route path="/" element={<CoursesPage />} />
-        <Route path="/course/:courseId" element={<CoursePage />} />
         <Route path="/auth" element={<AuthPage />} />
         <Route path="/home" element={<MyPage />} />
-        <Route path="/organizer" element={<OrganizerPage />} />
-        <Route path="/organizer/new" element={<NewCoursePage />} />
-        <Route path="/course/:courseId/registrations" element={<RegistrationsPage />} />
+        <Route path="/organizer" element={ authLoading ? (<p>認証中・・・</p>) : user?.role === "ORGANIZER" ? ( <OrganizerPage /> ) : ( <Navigate to='/' replace />)} />
+        <Route path="/organizer/new" element={ authLoading ? (<p>認証中・・・</p>) : user?.role === "ORGANIZER" ? ( <NewCoursePage /> ) : ( <Navigate to='/' replace />)} />
+        <Route path="/course/:courseId/registrations" element={ authLoading ? (<p>認証中・・・</p>) : user?.role === "ORGANIZER" ? ( <RegistrationsPage /> ) : ( <Navigate to='/' replace />)} />
       </Routes>
     </>
   );
