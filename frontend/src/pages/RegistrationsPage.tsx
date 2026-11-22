@@ -48,7 +48,6 @@ export default function RegistrationsPage () {
                     <div key={registration.id}>
                         <p>{registration.user.name}</p>
                         <p>{registration.status}</p>
-                        <p>{registration.attendanceStatus}</p>
                     </div>
                 ))}
             </div>
