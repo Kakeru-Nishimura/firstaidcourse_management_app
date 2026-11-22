@@ -40,13 +40,8 @@ export default function CoursesPage() {
     }
   };
 
-  const userHandler = async () => {
-    navigate('/home');
-  };
-
   return (
     <div>
-      <button onClick={userHandler}>ユーザー情報へ</button>
       <div>
         {courses.map((course: any) => (
           <div key={course.id}>

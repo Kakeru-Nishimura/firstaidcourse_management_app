@@ -68,16 +68,11 @@ export default function MyPage() {
     }
   };
 
-  const clickHandler = async () => {
-    navigate('/organizer');
-  };
-
   if (!registration) return <p>申し込みが存在しません</p>;
 
   return (
     <>
       <h1>Myページ</h1>
-      <button onClick={clickHandler}>主催者専用画面へ</button>
       <div>
         {registration.map((registrations: any) => (
           <div>
