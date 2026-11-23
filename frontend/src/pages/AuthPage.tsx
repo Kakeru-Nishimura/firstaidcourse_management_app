@@ -94,7 +94,7 @@ export default function AuthPage() {
               </h2>
             </div>
 
-            <form method="POST" onSubmit={loginHandler} className="space-y-4 p-5 sm:p-6">
+            <form method="POST" onSubmit={loginHandler} className="space-y-4 p-5 sm:p-6" aria-label="loginForm">
               <div>
                 <label htmlFor="login-email" className={labelClass}>メールアドレス</label>
                 <input
@@ -142,7 +142,7 @@ export default function AuthPage() {
               </h2>
             </div>
 
-            <form method="POST" onSubmit={registerHandler} className="space-y-4 p-5 sm:p-6">
+            <form method="POST" onSubmit={registerHandler} className="space-y-4 p-5 sm:p-6" aria-label="registerForm">
               <div>
                 <label htmlFor="register-name" className={labelClass}>名前</label>
                 <input
