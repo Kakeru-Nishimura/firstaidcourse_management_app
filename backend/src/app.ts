@@ -6,6 +6,8 @@ import meRouter from './routes/meRouter';
 import { Pool } from 'pg';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
+import { getCsrfToken } from "./controllers/csrf/csrfController";
+import { verifyCsrfToken } from "./middleware/csrfMiddleware";
 
 const app = express();
 
@@ -41,6 +43,9 @@ app.use(
 );
 
 app.use(express.json());
+
+app.get("/api/csrf-token", getCsrfToken);
+app.use("/api", verifyCsrfToken);
 
 app.use('/api/courses', courseRouter);
 app.use('/api/auth', authRouter); 
