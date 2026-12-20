@@ -9,6 +9,8 @@ import connectPgSimple from 'connect-pg-simple';
 
 const app = express();
 
+app.set("trust proxy", "loopback");
+
 //poolはdbに同時に接続する違う接続元のこと
 const pgPool = new Pool({
     connectionString: process.env.DATABASE_URL,

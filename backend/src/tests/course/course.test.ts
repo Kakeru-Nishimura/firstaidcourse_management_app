@@ -26,12 +26,12 @@ describe("GET /api/courses", () => {
             title: "test普通救命講習",
             description: "test",
             venue: "test消防署",
-            startsAt: new Date("2026-11-01T09:00:00+09:00"),
-            endsAt: new Date("2026-11-01T09:30:00+09:00"),
-            registrationDeadline: new Date("2026-11-01T08:00:00+09:00"),
+            startsAt: new Date("2030-11-01T09:00:00+09:00"),
+            endsAt: new Date("2030-11-01T09:30:00+09:00"),
+            registrationDeadline: new Date("2030-11-01T08:00:00+09:00"),
             capacity: 20,
             status: "PUBLISHED",
-            publishedAt: new Date("2026-11-01T07:00:00+09:00"),
+            publishedAt: new Date("2030-11-01T07:00:00+09:00"),
         },
     })
   });
