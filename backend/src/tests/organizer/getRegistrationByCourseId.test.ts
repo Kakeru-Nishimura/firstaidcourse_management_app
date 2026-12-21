@@ -4,6 +4,7 @@ import request from "supertest";
 import { randomUUID } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("GET /organizers/courses/:id/registrations", () => {
   const organizer1Id = randomUUID();
@@ -134,7 +135,11 @@ describe("GET /organizers/courses/:id/registrations", () => {
 
   test("主催者の講習に対する申し込み一覧取得成功、200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: email1,
       password,
     });
@@ -161,7 +166,11 @@ describe("GET /organizers/courses/:id/registrations", () => {
 
   test("主催者の講習が1件もなくても空配列を取り出し200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: email1,
       password,
     });
@@ -178,7 +187,11 @@ describe("GET /organizers/courses/:id/registrations", () => {
 
   test("存在しない講習、404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: email1,
       password,
     });
@@ -197,7 +210,11 @@ describe("GET /organizers/courses/:id/registrations", () => {
 
   test("他人の講習、404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: email1,
       password,
     });

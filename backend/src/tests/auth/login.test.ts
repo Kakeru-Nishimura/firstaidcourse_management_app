@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import app from "../../app";
 import bcrypt from 'bcrypt';
+import { getCsrfToken } from "../csrf";
 
 describe("POST /login", async () => {
   const userId = randomUUID();
@@ -32,7 +33,12 @@ describe("POST /login", async () => {
   });
 
   test("ログイン成功", async () => {
-    const response = await request(app).post("/api/auth/login").send({
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email,
       password,
     });
@@ -49,7 +55,12 @@ describe("POST /login", async () => {
   });
 
   test("password間違い、401返す", async () => {
-    const response = await request(app).post("/api/auth/login").send({
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email,
       password: "1234567",
     });
@@ -62,7 +73,12 @@ describe("POST /login", async () => {
   });
 
   test("email間違い、401返す", async () => {
-    const response = await request(app).post("/api/auth/login").send({
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: "test123@example.com",
       password,
     });
@@ -75,7 +91,12 @@ describe("POST /login", async () => {
   });
 
   test("入力値が不正、400を返す", async () => {
-      const response = await request(app).post("/api/auth/login").send({
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       password,
     });
 

@@ -4,6 +4,7 @@ import { prisma } from "../../lib/prisma";
 import bcrypt from 'bcrypt';
 import request from 'supertest';
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("GET /organizers/courses", () => {
     const organizerId = randomUUID();
@@ -57,7 +58,11 @@ describe("GET /organizers/courses", () => {
 
     test("organizerが自分の講習一覧取得成功、200返す", async () =>{
         const agent = request.agent(app);
-        const loginResponse = await agent.post('/api/auth/login').send({
+        const csrfToken = await getCsrfToken(agent);
+        const loginResponse = await agent
+        .post('/api/auth/login')
+        .set("X-CSRF-Token", csrfToken)
+        .send({
             email,
             password,
         });
@@ -81,7 +86,11 @@ describe("GET /organizers/courses", () => {
 
     test("取得講習がゼロでも成功、200を返す", async () =>{
         const agent = request.agent(app);
-        const loginResponse = await agent.post('/api/auth/login').send({
+        const csrfToken = await getCsrfToken(agent);
+        const loginResponse = await agent
+        .post('/api/auth/login')
+        .set("X-CSRF-Token", csrfToken)
+        .send({
             email,
             password,
         });
@@ -111,7 +120,11 @@ describe("GET /organizers/courses", () => {
 
     test("ORGANIZER認可がなく403を返す", async () => {
         const agent = request.agent(app);
-        const loginResponse = await agent.post('/api/auth/login').send({
+        const csrfToken = await getCsrfToken(agent);
+        const loginResponse = await agent
+        .post('/api/auth/login')
+        .set("X-CSRF-Token", csrfToken)
+        .send({
             email,
             password,
         });

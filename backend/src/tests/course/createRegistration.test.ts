@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import request from "supertest";
 import { prisma } from "../../lib/prisma";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("POST /courses/:id/registrations", () => {
   const userId = randomUUID();
@@ -150,14 +151,21 @@ describe("POST /courses/:id/registrations", () => {
 
   test("申し込み成功、201を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
     
-    const response = await agent.post(`/api/courses/${course1Id}/registrations`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post(`/api/courses/${course1Id}/registrations`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(201);
     expect(response.body.data).toEqual(
@@ -181,14 +189,21 @@ describe("POST /courses/:id/registrations", () => {
 
   test("存在しない講習IDで404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
     
-    const response = await agent.post(`/api/courses/${notCourseId}/registrations`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post(`/api/courses/${notCourseId}/registrations`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(404);
     expect(response.body).toEqual({
@@ -198,14 +213,21 @@ describe("POST /courses/:id/registrations", () => {
 
   test("未公開な講習で409を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
     
-    const response = await agent.post(`/api/courses/${course3Id}/registrations`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post(`/api/courses/${course3Id}/registrations`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(409);
     expect(response.body).toEqual({
@@ -215,14 +237,21 @@ describe("POST /courses/:id/registrations", () => {
 
   test("締め切りが過ぎた講習、409を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
     
-    const response = await agent.post(`/api/courses/${course4Id}/registrations`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post(`/api/courses/${course4Id}/registrations`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(409);
     expect(response.body).toEqual({
@@ -232,14 +261,21 @@ describe("POST /courses/:id/registrations", () => {
 
   test("定員に達している、409を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
     
-    const response = await agent.post(`/api/courses/${course5Id}/registrations`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post(`/api/courses/${course5Id}/registrations`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(409);
     expect(response.body).toEqual({
@@ -249,14 +285,21 @@ describe("POST /courses/:id/registrations", () => {
 
   test("既に申し込み済みで409を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
     
-    const response = await agent.post(`/api/courses/${course2Id}/registrations`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post(`/api/courses/${course2Id}/registrations`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(409);
     expect(response.body).toEqual({

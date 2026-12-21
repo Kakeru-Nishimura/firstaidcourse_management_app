@@ -4,6 +4,7 @@ import request from "supertest";
 import { randomUUID } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("DELETE /organizers/courses/:id", () => {
     
@@ -109,15 +110,21 @@ describe("DELETE /organizers/courses/:id", () => {
   test("申込者はいない講習削除成功、204を返す", async () => {
     
     const agent = request.agent(app);
-    
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
     
     expect(loginResponse.status).toBe(200);
     
-    const response = await agent.delete(`/api/organizers/courses/${courseId}`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .delete(`/api/organizers/courses/${courseId}`)
+    .set("X-CSRF-Token", newCsrfToken);
     
     expect(response.status).toBe(204);
     
@@ -136,14 +143,21 @@ describe("DELETE /organizers/courses/:id", () => {
 
   test("申し込みが存在する講習のため409を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: otherEmail,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.delete(`/api/organizers/courses/${otherCourseId}`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .delete(`/api/organizers/courses/${otherCourseId}`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(409);
     expect(response.body).toEqual({
@@ -153,14 +167,21 @@ describe("DELETE /organizers/courses/:id", () => {
 
   test("他人の講習を削除できない、404返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.delete(`/api/organizers/courses/${otherCourseId}`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .delete(`/api/organizers/courses/${otherCourseId}`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(404);
     expect(response.body).toEqual({
@@ -170,14 +191,21 @@ describe("DELETE /organizers/courses/:id", () => {
 
   test("存在しない講習ID、404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.delete(`/api/organizers/courses/${notCourseId}`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .delete(`/api/organizers/courses/${notCourseId}`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(404);
     expect(response.body).toEqual({
@@ -186,7 +214,11 @@ describe("DELETE /organizers/courses/:id", () => {
   });
 
   test("未ログイン、401を返す", async () => {
-    const response = await request(app).delete(`/api/organizers/courses/${courseId}`);
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .delete(`/api/organizers/courses/${courseId}`)
+    .set("X-CSRF-Token", csrfToken);
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({
@@ -196,7 +228,11 @@ describe("DELETE /organizers/courses/:id", () => {
 
   test("ORGANIZER権限がなく、403を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email,
         password,
     });
@@ -212,7 +248,10 @@ describe("DELETE /organizers/courses/:id", () => {
         },
     });
 
-    const response = await agent.delete(`/api/organizers/courses/${courseId}`);
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .delete(`/api/organizers/courses/${courseId}`)
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(403);
     expect(response.body).toEqual({

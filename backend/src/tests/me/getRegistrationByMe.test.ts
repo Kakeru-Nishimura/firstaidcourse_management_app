@@ -4,6 +4,7 @@ import request from "supertest";
 import { randomUUID } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("GET /api/me/registrations", () => {
   const user1Id = randomUUID();
@@ -120,14 +121,21 @@ describe("GET /api/me/registrations", () => {
 
   test("自分の申し込み一覧を取得する、200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: email1,
       password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.get("/api/me/registrations");
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .get("/api/me/registrations")
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(200);
     expect(response.body.data).toHaveLength(2);
@@ -137,14 +145,21 @@ describe("GET /api/me/registrations", () => {
 
   test("自分の申し込みがなくてもから配列を取得でき、200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: email2,
       password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.get("/api/me/registrations");
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .get("/api/me/registrations")
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(200);
     expect(response.body.data).toEqual([]);
@@ -152,7 +167,11 @@ describe("GET /api/me/registrations", () => {
 
   test("自分の申し込みキャンセル済みも含むを取得する、200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email: email1,
       password,
     });

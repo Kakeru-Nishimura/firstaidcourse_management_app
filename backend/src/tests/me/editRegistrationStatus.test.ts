@@ -4,6 +4,7 @@ import request from "supertest";
 import { randomUUID } from "node:crypto";
 import { prisma } from "../../lib/prisma";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("PATCH /me/registrations/:id/cancel", async () => {
   const user1Id = randomUUID();
@@ -130,14 +131,22 @@ describe("PATCH /me/registrations/:id/cancel", async () => {
 
   test("status=CANCELLEDに更新成功、200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/me/registrations/${registration1Id}/cancel`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/me/registrations/${registration1Id}/cancel`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         status: "CANCELLED",
     });
 
@@ -159,14 +168,22 @@ describe("PATCH /me/registrations/:id/cancel", async () => {
 
   test("既にキャンセル済みの申し込みID,409を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/me/registrations/${registration2Id}/cancel`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/me/registrations/${registration2Id}/cancel`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         status: "CANCELLED",
     });
 
@@ -186,14 +203,22 @@ describe("PATCH /me/registrations/:id/cancel", async () => {
 
   test("存在しない申し込みID、404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/me/registrations/${notRegistrationId}/cancel`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/me/registrations/${notRegistrationId}/cancel`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         status: "CANCELLED",
     });
 
@@ -205,14 +230,22 @@ describe("PATCH /me/registrations/:id/cancel", async () => {
 
   test("他人の申し込みID、404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/me/registrations/${registration3Id}/cancel`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/me/registrations/${registration3Id}/cancel`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         status: "CANCELLED",
     });
 
@@ -223,7 +256,12 @@ describe("PATCH /me/registrations/:id/cancel", async () => {
   });
 
   test("未ログイン、401を返す", async () => {
-    const response = await request(app).patch(`/api/me/registrations/${registration3Id}/cancel`).send({
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/me/registrations/${registration3Id}/cancel`)
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         status: "CANCELLED",
     });
 

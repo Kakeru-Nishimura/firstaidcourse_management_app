@@ -4,6 +4,7 @@ import bcrypt from 'bcrypt';
 import { prisma } from '../../lib/prisma';
 import request from 'supertest';
 import app from '../../app';
+import { getCsrfToken } from '../csrf';
  
 describe("POST /logout", () =>{
     const userId = randomUUID();
@@ -32,14 +33,21 @@ describe("POST /logout", () =>{
 
     test("logout成功、204返す", async () => {
         const agent = request.agent(app);
-        const loginResponse = await agent.post('/api/auth/login').send({
+        const csrfToken = await getCsrfToken(agent);
+        const loginResponse = await agent
+        .post('/api/auth/login')
+        .set("X-CSRF-Token", csrfToken)
+        .send({
             email,
             password,
         });
 
         expect(loginResponse.status).toBe(200);
 
-        const logoutResponse = await agent.post('/api/auth/logout');
+        const newCsrfToken = await getCsrfToken(agent);
+        const logoutResponse = await agent
+        .post('/api/auth/logout')
+        .set("X-CSRF-Token", newCsrfToken);
 
         expect(logoutResponse.status).toBe(204);
 
@@ -49,7 +57,11 @@ describe("POST /logout", () =>{
     });
 
     test("未ログイン、204返す", async () => {
-        const response = await request(app).post('/api/auth/logout');
+        const agent = request.agent(app);
+        const csrfToken = await getCsrfToken(agent);
+        const response = await agent
+        .post('/api/auth/logout')
+        .set("X-CSRF-Token", csrfToken);
 
         expect(response.status).toBe(204);
     });

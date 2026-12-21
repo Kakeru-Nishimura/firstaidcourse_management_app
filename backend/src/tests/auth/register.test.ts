@@ -4,6 +4,7 @@ import bcrypt from "bcrypt";
 import { prisma } from "../../lib/prisma";
 import request from "supertest";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("POST /auth/register", () => {
   const userId = randomUUID();
@@ -32,7 +33,12 @@ describe("POST /auth/register", () => {
 
   test("入力値が正しくuser情報作成、201返す", async () => {
     try {
-      const response = await request(app).post("/api/auth/register").send({
+      const agent = request.agent(app);
+      const csrfToken = await getCsrfToken(agent);
+      const response = await agent
+      .post("/api/auth/register")
+      .set("X-CSRF-Token", csrfToken)
+      .send({
         name: "test-1",
         email,
         password,
@@ -63,7 +69,12 @@ describe("POST /auth/register", () => {
   });
 
   test("emailの重複エラー、409を返す", async () => {
-    const response = await request(app).post('/api/auth/register').send({
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .post('/api/auth/register')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         name: "TEST",
         email: "test_unique@example.com",
         password,

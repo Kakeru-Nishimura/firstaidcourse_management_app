@@ -4,6 +4,7 @@ import request from "supertest";
 import bcrypt from "bcrypt";
 import { prisma } from "../../lib/prisma";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
   const organizer1Id = randomUUID();
@@ -172,14 +173,22 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
 
   test("attendanceStatusをPRESENTへ変更、200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/organizers/courses/${course1Id}/registrations/${registration1Id}/attendanceStatus`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${course1Id}/registrations/${registration1Id}/attendanceStatus`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         attendanceStatus: "PRESENT",
     });
 
@@ -197,14 +206,22 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
 
   test("attendanceStatusをABSENTへ変更、200を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/organizers/courses/${course1Id}/registrations/${registration2Id}/attendanceStatus`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${course1Id}/registrations/${registration2Id}/attendanceStatus`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         attendanceStatus: "ABSENT",
     });
 
@@ -222,14 +239,22 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
 
   test("存在しない講習IDで404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/organizers/courses/${notCourseId}/registrations/${registration1Id}/attendanceStatus`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${notCourseId}/registrations/${registration1Id}/attendanceStatus`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         attendanceStatus: "PRESENT",
     });
 
@@ -241,14 +266,22 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
 
   test("存在しない申し込みIDで404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email1,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/organizers/courses/${course1Id}/registrations/${notRegistrationId}/attendanceStatus`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${course1Id}/registrations/${notRegistrationId}/attendanceStatus`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         attendanceStatus: "ABSENT",
     });
 
@@ -260,14 +293,22 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
 
   test("キャンセル済みで409を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email3,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/organizers/courses/${course3Id}/registrations/${registration3Id}/attendanceStatus`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${course3Id}/registrations/${registration3Id}/attendanceStatus`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         attendanceStatus: "PRESENT",
     });
 
@@ -278,7 +319,12 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
   });
 
   test("未ログインで401を返す", async () => {
-    const response = await request(app).patch(`/api/organizers/courses/${course1Id}/registrations/${registration1Id}/attendanceStatus`).send({
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${course1Id}/registrations/${registration1Id}/attendanceStatus`)
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         attendanceStatus: "PRESENT",
     });
 
@@ -290,14 +336,22 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
 
   test("他人の講習会の申し込みを更新しようとする、404を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email2,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/organizers/courses/${course1Id}/registrations/${registration4Id}/attendanceStatus`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${course1Id}/registrations/${registration4Id}/attendanceStatus`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         attendanceStatus: "PRESENT",
     });
 
@@ -314,14 +368,22 @@ describe("PATCH /organizers/courses/:id/registrations/:id/attendances", () => {
 
   test("不正なattendanceStatusで、400を返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post('/api/auth/login').send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post('/api/auth/login')
+    .set("X-CSRF-Token", csrfToken)
+    .send({
         email: email4,
         password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.patch(`/api/organizers/courses/${course1Id}/registrations/${registration4Id}/attendanceStatus`).send({
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .patch(`/api/organizers/courses/${course1Id}/registrations/${registration4Id}/attendanceStatus`)
+    .set("X-CSRF-Token", newCsrfToken)
+    .send({
         attendanceStatus: "AAA",
     });
 

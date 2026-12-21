@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import bcrypt from "bcrypt";
 import request from "supertest";
 import app from "../../app";
+import { getCsrfToken } from "../csrf";
 
 describe("GET /me", () => {
   const userId = randomUUID();
@@ -33,14 +34,21 @@ describe("GET /me", () => {
 
   test("ログイン済みuser、200を返してuser情報も返す", async () => {
     const agent = request.agent(app);
-    const loginResponse = await agent.post("/api/auth/login").send({
+    const csrfToken = await getCsrfToken(agent);
+    const loginResponse = await agent
+    .post("/api/auth/login")
+    .set("X-CSRF-Token", csrfToken)
+    .send({
       email,
       password,
     });
 
     expect(loginResponse.status).toBe(200);
 
-    const response = await agent.get("/api/auth/me");
+    const newCsrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .get("/api/auth/me")
+    .set("X-CSRF-Token", newCsrfToken);
 
     expect(response.status).toBe(200);
     expect(response.body.data).toEqual(
@@ -54,7 +62,11 @@ describe("GET /me", () => {
   });
 
   test("未ログイン、401を返す", async () => {
-    const response = await request(app).get("/api/auth/me");
+    const agent = request.agent(app);
+    const csrfToken = await getCsrfToken(agent);
+    const response = await agent
+    .get("/api/auth/me")
+    .set("X-CSRF-Token", csrfToken);
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({
@@ -65,7 +77,11 @@ describe("GET /me", () => {
   test("isActive=false、401を返す", async () => {
     try {
       const agent = request.agent(app);
-      const loginResponse = await agent.post("/api/auth/login").send({
+      const csrfToken = await getCsrfToken(agent);
+      const loginResponse = await agent
+      .post("/api/auth/login")
+      .set("X-CSRF-Token", csrfToken)
+      .send({
         email,
         password,
       });
@@ -81,7 +97,10 @@ describe("GET /me", () => {
         },
       });
 
-      const response = await agent.get("/api/auth/me");
+      const newCsrfToken = await getCsrfToken(agent);
+      const response = await agent
+      .get("/api/auth/me")
+      .set("X-CSRF-Token", csrfToken);
 
       expect(response.status).toBe(401);
       expect(response.body).toEqual({
