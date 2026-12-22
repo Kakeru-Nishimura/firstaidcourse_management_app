@@ -1,0 +1,23 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Hello CI
+        run: echo "GitHub Actions is working"
+
+      - name: Check directory
+        run: pwd
+
+      - name: List files
+        run: ls -la
