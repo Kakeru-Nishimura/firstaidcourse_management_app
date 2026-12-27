@@ -11,7 +11,9 @@ import { verifyCsrfToken } from "./middleware/csrfMiddleware";
 
 const app = express();
 
-app.set("trust proxy", "loopback");
+app.set("trust proxy",
+    process.env.TRUST_PROXY ?? "loopback"
+);
 
 //poolはdbに同時に接続する違う接続元のこと
 const pgPool = new Pool({

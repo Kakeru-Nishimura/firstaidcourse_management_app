@@ -1,0 +1,71 @@
+
+name: firstaid-prod
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.prod
+
+    image: firstaid-api:local
+
+    env_file:
+      - /home/ubuntu/.config/firstaid/api.env
+
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: "0.0.0.0"
+      TRUST_PROXY: "172.30.70.1"
+
+    ports:
+      - "127.0.0.1:13000:3000"
+
+    volumes:
+      - type: bind
+        source: /home/ubuntu/.postgresql/rds-global-bundle.pem
+        target: /app/certs/rds-global-bundle.pem
+        read_only: true
+        bind:
+          create_host_path: false
+
+    restart: unless-stopped
+
+    init: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  web:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.prod
+
+    image: firstaid-web:local
+
+    ports:
+      - "127.0.0.1:18080:8080"
+
+    restart: unless-stopped
+
+    security_opt:
+      - no-new-privileges:true
+
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 172.30.70.0/24
+          gateway: 172.30.70.1
