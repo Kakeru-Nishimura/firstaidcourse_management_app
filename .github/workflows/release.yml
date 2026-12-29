@@ -1,0 +1,73 @@
+
+name: Release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firstaid-production-release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    name: Publish Docker images
+    needs: ci
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+      id-token: write
+
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION }}
+      REGISTRY: ${{ vars.AWS_ACCOUNT_ID }}.dkr.ecr.${{ vars.AWS_REGION }}.amazonaws.com
+      IMAGE_TAG: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build API image
+        run: |
+          docker build \
+            -f backend/Dockerfile.prod \
+            -t "$REGISTRY/firstaid-api:$IMAGE_TAG" \
+            backend
+
+      - name: Build Web image
+        run: |
+          docker build \
+            -f frontend/Dockerfile.prod \
+            -t "$REGISTRY/firstaid-web:$IMAGE_TAG" \
+            frontend
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_RELEASE_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Login to ECR
+        run: |
+          aws ecr get-login-password --region "$AWS_REGION" \
+            | docker login --username AWS \
+              --password-stdin "$REGISTRY"
+
+      - name: Push images
+        run: |
+          docker push "$REGISTRY/firstaid-api:$IMAGE_TAG"
+          docker push "$REGISTRY/firstaid-web:$IMAGE_TAG"
+
+      - name: Release summary
+        run: |
+          echo "Image tag: $IMAGE_TAG" >> "$GITHUB_STEP_SUMMARY"
