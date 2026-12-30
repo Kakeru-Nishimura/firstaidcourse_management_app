@@ -19,6 +19,8 @@ jobs:
   publish:
     name: Publish Docker images
     needs: ci
+    outputs:
+      image_tag: ${{ steps.release.outputs.image_tag }}
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 20
 
@@ -69,7 +71,9 @@ jobs:
           docker push "$REGISTRY/firstaid-web:$IMAGE_TAG"
 
       - name: Release summary
+        id: release
         run: |
+          echo "image_tag=$IMAGE_TAG" >> "$GITHUB_OUTPUT"
           echo "Image tag: $IMAGE_TAG" >> "$GITHUB_STEP_SUMMARY"
   
   deploy:
@@ -85,7 +89,7 @@ jobs:
     env:
       AWS_REGION: ${{ vars.AWS_REGION }}
       INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
-      IMAGE_TAG: ${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+      IMAGE_TAG: ${{ needs.publish.outputs.image_tag }}
 
     steps:
       - name: Configure AWS credentials
