@@ -100,7 +100,7 @@ jobs:
             --region "$AWS_REGION" \
             --instance-ids "$INSTANCE_ID" \
             --document-name "AWS-RunShellScript" \
-            --parameters "{\"commands\":[\"/usr/local/sbin/firstaid-deploy $IMAGE_TAG\"]}" \
+            --parameters "{\"commands\":[\"/bin/bash /usr/local/sbin/firstaid-deploy $IMAGE_TAG\"]}" \
             --query "Command.CommandId" \
             --output text)
 
